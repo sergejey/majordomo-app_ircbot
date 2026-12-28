@@ -3,7 +3,7 @@
 
 <div class="form-group">
  <label class="control-label"[#if ERR_SERVER#] style="color:red;font-weight:bold"[#endif#]>
- Server:
+ <#LANG_IRC_BOT_SERVER#>:
  (*)
  </label>
  <div class="controls"><input type="text" name="server" value="<#SERVER#>" class="input"></div>
@@ -12,7 +12,7 @@
 
 <div class="form-group">
  <label class="control-label"[#if ERR_PORT#] style="color:red;font-weight:bold"[#endif#]>
- Port:
+ <#LANG_PORT#>:
  (*)
  </label>
  <div class="controls"><input type="text" name="port" value="<#PORT#>" class="input"></div>
@@ -20,7 +20,7 @@
 
 <div class="form-group">
  <label class="control-label"[#if ERR_ENCODING#] style="color:red;font-weight:bold"[#endif#]>
- Encoding:
+ <#LANG_IRC_BOT_ENCODING#>:
  (*)
  </label>
  <div class="controls"><input type="text" name="encoding" value="<#ENCODING#>" class="input"> (<b>UTF-8</b> <#LANG_DEFAULT#>)</div>
@@ -29,7 +29,7 @@
 
 <div class="form-group">
  <label class="control-label"[#if ERR_CHANNEL#] style="color:red;font-weight:bold"[#endif#]>
- Channel:
+ <#LANG_IRC_BOT_CHANNEL#>:
  (*)
  </label>
  <div class="controls"><input type="text" name="channel" value="<#CHANNEL#>" class="input"></div>
@@ -38,7 +38,7 @@
 
 <div class="form-group">
  <label class="control-label"[#if ERR_NAME#] style="color:red;font-weight:bold"[#endif#]>
- Name:
+ <#LANG_IRC_BOT_NAME#>:
  (*)
  </label>
  <div class="controls"><input type="text" name="name" value="<#NAME#>" class="input"></div>
@@ -46,7 +46,7 @@
 
 <div class="form-group">
  <label class="control-label"[#if ERR_NICK#] style="color:red;font-weight:bold"[#endif#]>
- Nick:
+ <#LANG_IRC_BOT_NICK#>:
  (*)
  </label>
  <div class="controls"><input type="text" name="nick" value="<#NICK#>" class="input"></div>
@@ -54,14 +54,14 @@
 
 <div class="form-group">
  <label class="control-label"[#if ERR_PASS#] style="color:red;font-weight:bold"[#endif#]>
- Password:
+ <#LANG_PASSWORD#>:
  </label>
  <div class="controls"><input type="text" name="pass" value="<#PASS#>" class="input"></div>
 </div>
 
 <div class="form-group">
  <label class="control-label"[#if ERR_ADMINS#] style="color:red;font-weight:bold"[#endif#]>
- Admins:
+ <#LANG_IRC_BOT_ADMINS#>:
  </label>
  <div class="controls"><input type="text" name="admins" value="<#ADMINS#>" class="input"></div>
 </div>
@@ -69,7 +69,7 @@
 
 
 <div class="form-actions">
-<button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_UPDATE#></button>
+<button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UPDATE#></button>
 <input type="hidden" name="view_mode" value="update_settings">
 <input type="hidden" name="mode" value="update">
 </div>

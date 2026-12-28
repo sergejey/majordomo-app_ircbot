@@ -11,6 +11,31 @@
 */
 //
 //
+if (!function_exists('app_ircbot_text')) {
+  function app_ircbot_text($key, $default = '')
+  {
+    static $loaded = false;
+    $requestedKey = $key;
+    if (!$loaded) {
+      $loaded = true;
+      if (defined('ROOT')) {
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang == 'ua') {
+          $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/app_ircbot_';
+        if ($lang != '' && file_exists($prefix . $lang . '.php')) {
+          include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+          include_once($prefix . 'default.php');
+        }
+      }
+    }
+    $name = 'LANG_' . $requestedKey;
+    return defined($name) ? constant($name) : $default;
+  }
+}
 class app_ircbot extends module {
 /**
 * app_ircbot
@@ -26,6 +51,14 @@ function app_ircbot() {
   $this->module_category="<#LANG_SECTION_APPLICATIONS#>";
 
   $this->checkInstalled();
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  return app_ircbot_text($key, $default);
 }
 /**
 * saveParams
