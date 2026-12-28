@@ -38,7 +38,7 @@ $ctl = new control_modules();
    include_once(DIR_MODULES.'app_ircbot/VikingBot/VikingBot.php');
 
 
-echo date("H:i:s") . " running " . basename(__FILE__) . "\n";
+echo date("H:i:s") . ' ' . sprintf($irc->t('IRC_BOT_LOG_RUNNING', 'running %s'), basename(__FILE__)) . "\n";
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($irc->t('IRC_BOT_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
 
